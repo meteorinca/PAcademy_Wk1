@@ -69,7 +69,7 @@
 
         <!-- Exercise header -->
         <div class="exercise-header" id="exercise-header">
-          <span class="exercise-number" id="exercise-number">EXERCISE 1 of 6</span>
+          <span class="exercise-number" id="exercise-number">MISSION 1 of 6</span>
           <h1 class="exercise-title" id="exercise-title">📡 First Transmission</h1>
         </div>
 
@@ -88,13 +88,31 @@
           </div>
         </div>
 
+        <!-- Solution section -->
+        <div class="solution-section" id="solution-section" style="display:none;">
+          <button class="solution-toggle" id="solution-toggle">
+            <span class="solution-icon">📖</span> Show Solution
+          </button>
+          <pre class="solution-content" id="solution-content" style="display:none;">
+            <!-- Populated by lesson engine -->
+          </pre>
+        </div>
+
         <!-- Success message -->
         <div class="success-message" id="success-message" style="display:none;">
           <div class="success-icon">🎉</div>
           <p class="success-text" id="success-text">Perfect!</p>
           <button class="btn btn-next" id="btn-next">
-            Next Exercise <span class="btn-arrow">→</span>
+            Next Mission <span class="btn-arrow">→</span>
           </button>
+        </div>
+
+        <!-- Reflection prompts -->
+        <div class="reflection-section" id="reflection-section" style="display:none;">
+          <h3 class="reflection-title">🪞 Reflect & Deepen</h3>
+          <ul class="reflection-list" id="reflection-list">
+            <!-- Populated by lesson engine on success -->
+          </ul>
         </div>
 
       </div>

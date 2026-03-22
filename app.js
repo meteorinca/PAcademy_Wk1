@@ -19,163 +19,193 @@ const WEEK_1_LESSONS = [
         <h3>🧠 New Concept: print()</h3>
         <p><code>print()</code> displays whatever you put inside the parentheses. Text goes in quotes: <code>print("Hello!")</code></p>
       </div>
-      <div class="task-box">
-        <h3>🎯 Your Task</h3>
-        <p>Run the code below to send your first transmission. Hit the green <strong>Run</strong> button or press <strong>Ctrl+Enter</strong>.</p>
+      <div class="mission-briefing">
+        <h3>🚀 Mission Briefing</h3>
+        <p>Run the code below to send your first transmission. Then <strong>change the message</strong> to something of your own — a greeting, a joke, a secret code. Make it yours!</p>
+        <p>Hit the green <strong>Run</strong> button or press <strong>Ctrl+Enter</strong>.</p>
       </div>
-      <p><strong>Expected output:</strong></p>
-      <div class="expected-output">Hello, Mission Control!</div>
     `,
-    starter: `# Your first Python transmission!\nprint("Hello, Mission Control!")`,
-    validate: (output) => output.trim() === "Hello, Mission Control!",
+    starter: `# Your first Python transmission!\n# Try changing the message to something fun!\nprint("Hello, Mission Control!")`,
+    validate: (output) => {
+      const lines = output.trim().split('\n').filter(l => !l.startsWith('[Robot]') && !l.startsWith('  [Sim]') && !l.startsWith('▸') && l.trim().length > 0);
+      return lines.length >= 1;
+    },
+    validateMessage: 'Make sure your code has a <code>print()</code> statement that outputs something!',
     success: "Transmission received! You just ran real Python code. 🛰️",
-    hint: `Just click the <strong>▶ Run</strong> button! The code is already written for you. This one's a freebie.`,
+    hint: `Click <strong>▶ Run</strong> — the code is ready. Then try changing <code>"Hello, Mission Control!"</code> to your own message!`,
+    solutionCode: `# One possible solution:\nprint("Hello, Mission Control!")\n\n# But you could also try:\nprint("Houston, we have Python!")\nprint("Greetings from orbit!")`,
+    reflection: [
+      "What happened when you changed the text inside the quotes?",
+      "What do you think would happen if you removed the quotes?",
+    ],
   },
   {
     id: 2,
-    title: "🏷️ Mission Variables",
+    title: "🏷️ Mission Profile",
     filename: "mission_02.py",
     body: `
-      <p>Every astronaut has a callsign — a short name used on the radio. <strong>Neil Armstrong</strong> was "Commander." <strong>Buzz Aldrin</strong> was "Lunar Module Pilot."</p>
-      <p>In Python, we store information using <strong>variables</strong>. A variable is a name that holds a value, just like a callsign holds an identity.</p>
+      <p>Every astronaut has a callsign — a short name used on the radio. <strong>Neil Armstrong</strong> was "Commander." In Python, we store information using <strong>variables</strong>.</p>
+      <p>A variable is like a labeled container — you put a value in and use the label to get it back later.</p>
       <div class="concept-card">
-        <h3>🧠 New Concept: Variables</h3>
-        <p>Create a variable with <code>=</code> (the equals sign).<br>
-        <code>callsign = "Eagle"</code> stores the text <code>"Eagle"</code> in a variable named <code>callsign</code>.</p>
+        <h3>🧠 New Concept: Variables & Data Types</h3>
+        <p><code>name = "Apollo"</code> stores text (a <strong>string</strong>).<br>
+        <code>battery = 85</code> stores a whole number (<strong>integer</strong>).<br>
+        <code>temp = 72.5</code> stores a decimal (<strong>float</strong>).<br>
+        <code>ready = True</code> stores yes/no (<strong>boolean</strong>).</p>
       </div>
-      <div class="task-box">
-        <h3>🎯 Your Task</h3>
-        <p>Change the <code>pilot</code> variable to <strong>your own name</strong>, then run the code.</p>
+      <div class="mission-briefing">
+        <h3>🚀 Mission Briefing: "Mission Profile"</h3>
+        <p>Create a <strong>Mission Profile</strong> for your robot! Store its name, battery level, and mission status in variables, then print a formatted report. Make all the values your own!</p>
       </div>
     `,
-    starter: `# Give yourself a pilot name!\npilot = "Eagle"\nprint("This is " + pilot + ", reporting for duty!")`,
+    starter: `# Build your robot's mission profile!\nrobot_name = "YOUR_NAME"\nbattery = 85\nmission = "YOUR_MISSION"\nready = True\n\nprint("═══ MISSION PROFILE ═══")\nprint("Robot: " + robot_name)\nprint("Battery: " + str(battery) + "%")\nprint("Mission: " + mission)\nprint("Status: " + str(ready))\nprint("═══════════════════════")`,
     validate: (output) => {
-      const trimmed = output.trim();
-      return trimmed.startsWith("This is ") && trimmed.endsWith(", reporting for duty!") && trimmed !== "This is Eagle, reporting for duty!";
+      const lines = output.trim().split('\n');
+      return lines.some(l => l.includes('Robot:') && !l.includes('YOUR_NAME')) &&
+             lines.some(l => l.includes('Mission:') && !l.includes('YOUR_MISSION'));
     },
-    validateMessage: 'Almost! Change <code>"Eagle"</code> to your own name — make it personal!',
-    success: "Variable set! Your callsign is locked in. 🎖️",
-    hint: `Replace <code>"Eagle"</code> with your name in quotes. For example: <code>pilot = "Alex"</code>. Keep the quotes!`,
+    validateMessage: 'Replace <code>YOUR_NAME</code> and <code>YOUR_MISSION</code> with your own values!',
+    success: "Mission profile filed! Variables are your data containers. 📋",
+    hint: `Replace <code>"YOUR_NAME"</code> with a robot name like <code>"Bolt"</code>. Replace <code>"YOUR_MISSION"</code> with something like <code>"Explore Mars"</code>. You can change battery too!`,
+    solutionCode: `robot_name = "Bolt"\nbattery = 92\nmission = "Explore the asteroid belt"\nready = True\n\nprint("═══ MISSION PROFILE ═══")\nprint("Robot: " + robot_name)\nprint("Battery: " + str(battery) + "%")\nprint("Mission: " + mission)\nprint("Status: " + str(ready))\nprint("═══════════════════════")`,
+    reflection: [
+      "What did you choose for your robot's name and why?",
+      "What happens if you change battery to a decimal like 85.5?",
+      "How is a string different from an integer?",
+    ],
   },
   {
     id: 3,
-    title: "🔢 Mission Math",
+    title: "✉️ f-String Transmissions",
     filename: "mission_03.py",
     body: `
-      <p>NASA runs calculations constantly — fuel levels, speed, distance to target. Python is a <strong>superb calculator</strong> and handles all of this effortlessly.</p>
-      <p>Numbers in Python don't need quotes. You can do math with <code>+</code> <code>-</code> <code>*</code> <code>/</code> just like a calculator.</p>
+      <p>Real mission logs combine data from many sources. Python has a powerful tool called <strong>f-strings</strong> (formatted strings).</p>
+      <p>Instead of messy <code>+</code> concatenation, put an <code>f</code> before your quotes and use <code>{curly braces}</code> to insert variables.</p>
       <div class="concept-card">
-        <h3>🧠 New Concept: Numbers & Math</h3>
-        <p><code>speed = 100</code> stores the number 100.<br>
-        <code>fuel = 75.5</code> stores a decimal number.<br>
-        <code>total = speed + fuel</code> does math and stores the result.</p>
+        <h3>🧠 New Concept: f-strings & Math</h3>
+        <p><code>f"Hello, {name}!"</code> inserts the value of <code>name</code>.<br>
+        You can do math inside too: <code>f"Double: {x * 2}"</code></p>
       </div>
-      <div class="task-box">
-        <h3>🎯 Your Task</h3>
-        <p>The code calculates your robot's battery life. <strong>Change the <code>battery</code> value</strong> to any number between 1 and 100, then run it to see the calculation.</p>
+      <div class="mission-briefing">
+        <h3>🚀 Mission Briefing: "Control Dashboard"</h3>
+        <p>Build a <strong>Mission Control Dashboard</strong> using f-strings! Create variables for your robot's stats, calculate estimated runtime from battery, and display a beautiful formatted report.</p>
       </div>
     `,
-    starter: `# Robot battery calculator\nbattery = 85\nhours = battery / 10\n\nprint("Battery level: " + str(battery) + "%")\nprint("Estimated runtime: " + str(hours) + " hours")`,
+    starter: `# Mission Control Dashboard — use f-strings!\npilot = "YOUR_NAME"\nrobot_name = "YOUR_ROBOT"\nbattery = 85\nspeed = 3.5\n\nhours = battery / 10\n\nprint(f"╔══════════════════════════╗")\nprint(f"║   MISSION CONTROL DASH   ║")\nprint(f"╠══════════════════════════╣")\nprint(f"║ Pilot:    {pilot}")\nprint(f"║ Robot:    {robot_name}")\nprint(f"║ Battery:  {battery}%")\nprint(f"║ Speed:    {speed} m/s")\nprint(f"║ Runtime:  {hours} hours")\nprint(f"╚══════════════════════════╝")`,
     validate: (output) => {
-      const lines = output.trim().split('\n');
-      return lines.length === 2 &&
-             lines[0].startsWith("Battery level:") &&
-             lines[1].startsWith("Estimated runtime:") &&
-             !lines[0].includes("85%");
+      return output.includes('Pilot:') && !output.includes('YOUR_NAME') &&
+             output.includes('Robot:') && !output.includes('YOUR_ROBOT') &&
+             output.includes('Runtime:');
     },
-    validateMessage: "Change the <code>battery</code> value to a different number!",
-    success: "Math checks out! Python is your new mission calculator. 🧮",
-    hint: `Change <code>battery = 85</code> to any other number, like <code>battery = 42</code>. The <code>str()</code> function converts a number to text so we can print it.`,
+    validateMessage: 'Fill in your own values for <code>pilot</code> and <code>robot_name</code>!',
+    success: "Dashboard online! f-strings make formatting a breeze. 🖥️",
+    hint: `Replace <code>"YOUR_NAME"</code> and <code>"YOUR_ROBOT"</code>. The f-string <code>f"Battery: {battery}%"</code> auto-inserts the number. Try adding more stats!`,
+    solutionCode: `pilot = "Alex"\nrobot_name = "Comet"\nbattery = 92\nspeed = 4.2\nhours = battery / 10\n\nprint(f"╔══════════════════════════╗")\nprint(f"║   MISSION CONTROL DASH   ║")\nprint(f"╠══════════════════════════╣")\nprint(f"║ Pilot:    {pilot}")\nprint(f"║ Robot:    {robot_name}")\nprint(f"║ Battery:  {battery}%")\nprint(f"║ Speed:    {speed} m/s")\nprint(f"║ Runtime:  {hours} hours")\nprint(f"╚══════════════════════════╝")`,
+    reflection: [
+      "How are f-strings easier than using + to join strings?",
+      "What happened when you put math inside {}?",
+    ],
   },
   {
     id: 4,
-    title: "✉️ Building Messages",
+    title: "🤖 First Contact",
     filename: "mission_04.py",
     body: `
-      <p>Real mission logs combine data from many sources into one readable message. Python has a powerful tool for this called <strong>f-strings</strong> (formatted strings).</p>
-      <p>Instead of messy <code>+</code> concatenation, you put an <code>f</code> before your quotes and use <code>{curly braces}</code> to insert variables.</p>
+      <p>This is it — <strong>the moment your code talks to a real machine.</strong></p>
+      <p>Everything you've learned — <code>print()</code>, variables, f-strings — comes together. Now you'll send commands to your robot dog.</p>
       <div class="concept-card">
-        <h3>🧠 New Concept: f-strings</h3>
-        <p><code>f"Hello, {name}!"</code> inserts the value of <code>name</code> into the string. Much cleaner than <code>"Hello, " + name + "!"</code></p>
+        <h3>🧠 New Concept: Importing Modules</h3>
+        <p><code>from robot import Dog</code> loads the robot module.<br>
+        <code>my_dog = Dog("name")</code> creates a robot connection.<br>
+        Think of it like tuning a radio to the right frequency.</p>
       </div>
-      <div class="task-box">
-        <h3>🎯 Your Task</h3>
-        <p>Complete the mission log by <strong>filling in your details</strong> — change the pilot name and mission name, then run it.</p>
+      <div class="mission-briefing">
+        <h3>🚀 Mission Briefing: "First Contact"</h3>
+        <p>Give your robot a name and make it <strong>introduce itself</strong>! Use <code>my_dog.say()</code> to speak and <code>my_dog.set_face()</code> for an expression. Print a log to the console too!</p>
+        <p>Faces: <code>happy</code>, <code>curious</code>, <code>excited</code>, <code>sleepy</code>, <code>silly</code></p>
       </div>
-      <p><strong>Your output should look like:</strong></p>
-      <div class="expected-output">═══ MISSION LOG ═══<br>Pilot: [Your Name]<br>Mission: [Your Mission]<br>Status: GO for launch!<br>═══════════════════</div>
+      <p>💡 <strong>No robot?</strong> That's OK — simulation mode shows what the robot <em>would</em> do.</p>
     `,
-    starter: `# Build a mission log with f-strings\npilot = "YOUR_NAME"\nmission = "YOUR_MISSION"\nstatus = "GO for launch!"\n\nprint("═══ MISSION LOG ═══")\nprint(f"Pilot: {pilot}")\nprint(f"Mission: {mission}")\nprint(f"Status: {status}")\nprint("═══════════════════")`,
-    validate: (output) => {
-      const lines = output.trim().split('\n');
-      return lines.length === 5 &&
-             lines[0].includes("MISSION LOG") &&
-             lines[1].startsWith("Pilot:") &&
-             !lines[1].includes("YOUR_NAME") &&
-             lines[2].startsWith("Mission:") &&
-             !lines[2].includes("YOUR_MISSION");
-    },
-    validateMessage: "Replace <code>YOUR_NAME</code> and <code>YOUR_MISSION</code> with real values!",
-    success: "Mission log filed! f-strings are a Python superpower. 📋",
-    hint: `Replace <code>"YOUR_NAME"</code> with your name and <code>"YOUR_MISSION"</code> with something fun, like <code>"Operation Robot Dog"</code>. Keep the quotes!`,
+    starter: `# 🤖 First Contact — Make your robot introduce itself!\nfrom robot import Dog\n\nmy_dog = Dog("Spark")\nmy_dog.set_face("happy")\nmy_dog.say("Hello! My name is " + my_dog.name)\n\nprint(f"{my_dog.name} is online and ready!")`,
+    validate: (output) => output.includes('[Robot]') && output.includes('say:'),
+    success: "Your robot responded! Software meets hardware. 🌉",
+    hint: `Change <code>"Spark"</code> to any name. Try faces like <code>"curious"</code> or <code>"silly"</code>. Make the robot say something unique!`,
+    solutionCode: `from robot import Dog\n\nmy_dog = Dog("Nova")\nmy_dog.set_face("excited")\nmy_dog.say(f"Hello! I'm {my_dog.name}!")\nmy_dog.say("Ready for my first mission!")\nmy_dog.wave()\nprint(f"✅ {my_dog.name} is operational.")`,
+    reflection: [
+      "How is my_dog.say() different from print()?",
+      "What would happen if you forgot quotes around the face name?",
+    ],
   },
   {
     id: 5,
-    title: "🤖 Robot Contact",
+    title: "💃 Dance Routine",
     filename: "mission_05.py",
     body: `
-      <p>This is it — <strong>the moment your code talks to a real machine.</strong></p>
-      <p>Everything you've learned — <code>print()</code>, variables, f-strings — comes together. Now instead of printing to the console, you'll send commands to your robot dog.</p>
+      <p>Robots follow <strong>sequences of commands</strong> — instructions executed one after another, top to bottom. Let's make a longer, more expressive sequence!</p>
       <div class="concept-card">
-        <h3>🧠 New Concept: Importing Modules</h3>
-        <p><code>from robot import Dog</code> loads the robot control module.<br>
-        <code>my_dog = Dog("name")</code> creates a connection to your robot.<br>
-        Think of it like tuning a radio to the right frequency.</p>
+        <h3>🧠 Key Idea: Sequences & Chaining</h3>
+        <p>Python runs code <strong>line by line</strong>. Each command happens in order — like choreographing a dance!</p>
+        <div class="expected-output">my_dog.say("text")        — speak<br>my_dog.set_face("name")   — change face<br>my_dog.wave()             — wave<br>my_dog.sit() / .stand()   — sit/stand<br>my_dog.stretch()          — stretch<br>my_dog.play_sound("beep") — sound</div>
       </div>
-      <div class="task-box">
-        <h3>🎯 Your Task</h3>
-        <p>Give your robot a name and make it speak! Change <code>"Spark"</code> to whatever you want, then run the code.</p>
+      <div class="mission-briefing">
+        <h3>🚀 Mission Briefing: "Dance Routine"</h3>
+        <p>Choreograph a dance for your robot with at least <strong>5 different actions</strong>! Tell a story — maybe it wakes up, stretches, greets the audience, dances, and takes a bow?</p>
       </div>
-      <p>💡 <strong>No robot connected?</strong> That's OK! The code will still run in simulation mode — you'll see what the robot <em>would</em> do.</p>
     `,
-    starter: `# Make your robot speak!\nfrom robot import Dog\n\nmy_dog = Dog("Spark")\nmy_dog.set_face("happy")\nmy_dog.say("Hello! My name is " + my_dog.name)`,
-    validate: (output) => {
-      return output.includes("[Robot]") && output.includes("say:");
-    },
-    success: "Your robot responded! You just bridged software and hardware. 🌉",
-    hint: `Change <code>"Spark"</code> to any name you like. The robot will introduce itself with that name. If no robot is connected, you'll see simulated output in the console.`,
+    starter: `# 💃 Dance Routine — choreograph your robot!\nfrom robot import Dog\n\nmy_dog = Dog("YOUR_NAME")\n\n# Write your dance routine below!\n# Use at least 5 different commands.\n# Tell a story with your robot's moves!\n\n`,
+    validate: (output) => (output.match(/\[Robot\]/g) || []).length >= 5,
+    validateMessage: 'Your robot needs at least <strong>5 actions</strong>! Combine say, set_face, wave, sit, stand, stretch, play_sound.',
+    success: "What a performance! Your sequencing skills are on point! 🕺",
+    hint: `Try:<br><code>my_dog.set_face("sleepy")</code><br><code>my_dog.say("*yawn* Good morning!")</code><br><code>my_dog.stretch()</code><br><code>my_dog.set_face("excited")</code><br><code>my_dog.say("Let's dance!")</code><br><code>my_dog.wave()</code>`,
+    solutionCode: `from robot import Dog\n\nmy_dog = Dog("Ziggy")\nmy_dog.set_face("sleepy")\nmy_dog.say("*yawn* Good morning!")\nmy_dog.stretch()\nmy_dog.set_face("excited")\nmy_dog.say("Time to dance!")\nmy_dog.play_sound("happy")\nmy_dog.wave()\nmy_dog.sit()\nmy_dog.stand()\nmy_dog.set_face("happy")\nmy_dog.say("Thank you!")\nmy_dog.wave()\nprint(f"🎵 {my_dog.name}'s routine complete!")`,
+    reflection: [
+      "What story did your dance routine tell?",
+      "What happens if you change the order of commands?",
+      "How would you make the robot repeat part of the dance?",
+    ],
   },
   {
     id: 6,
-    title: "🚀 Final Challenge: Custom Intro",
+    title: "🏆 Final Mission: Custom Intro",
     filename: "challenge_01.py",
     body: `
-      <p>You've learned <code>print()</code>, variables, f-strings, and robot commands. Now put it all together.</p>
-      <div class="task-box" style="border-color: var(--gold); background: linear-gradient(135deg, rgba(245,200,66,0.08), rgba(167,139,250,0.05));">
-        <h3 style="color: var(--gold);">🏆 Challenge</h3>
-        <p>Write a program that makes your robot:</p>
-        <p>1. Set a face (happy, curious, excited, sleepy, or silly)<br>
-           2. Say at least <strong>two different things</strong><br>
-           3. Wave hello<br>
-           4. Print a mission log to the console using <strong>f-strings</strong></p>
+      <p>You've mastered <code>print()</code>, variables, f-strings, and robot commands. Now put it <strong>all</strong> together!</p>
+      <div class="mission-briefing challenge">
+        <h3>🏆 Final Mission Challenge</h3>
+        <ol>
+          <li>Create a robot with a <strong>custom name</strong></li>
+          <li>Use <strong>variables</strong> to store at least 3 pieces of data</li>
+          <li>Robot <strong>says at least 2 things</strong></li>
+          <li>At least <strong>2 different actions</strong> (wave, sit, stretch, etc.)</li>
+          <li>Print a <strong>formatted mission log</strong> with f-strings</li>
+        </ol>
+        <p>No single right answer — be creative! This is YOUR robot.</p>
       </div>
-      <p>There's no single right answer — be creative! Use everything you've learned.</p>
-      <p>💡 Available robot commands:</p>
-      <div class="expected-output">my_dog.say("text")      — speak<br>my_dog.set_face("name") — change face<br>my_dog.wave()           — wave hello<br>my_dog.name             — get the name</div>
+      <p>💡 Available commands:</p>
+      <div class="expected-output">my_dog.say("text")        — speak<br>my_dog.set_face("name")   — face<br>my_dog.wave()             — wave<br>my_dog.sit() / .stand()   — sit/stand<br>my_dog.stretch()          — stretch<br>my_dog.play_sound("beep") — sound<br>my_dog.move_forward(2)    — walk<br>my_dog.name               — get name</div>
     `,
-    starter: `# 🏆 Final Challenge: Build your robot's intro routine!\nfrom robot import Dog\n\n# Create your robot with a custom name\nmy_dog = Dog("YOUR_NAME_HERE")\n\n# Your code here! Make the robot:\n# 1. Set a face\n# 2. Say two things\n# 3. Wave\n# 4. Print a mission log with f-strings\n`,
+    starter: `# 🏆 Final Mission: Build your robot's complete intro!\nfrom robot import Dog\n\nmy_dog = Dog("YOUR_NAME_HERE")\nbattery = 100\nmission = "YOUR_MISSION"\n\n# Your program here!\n# 1. Custom name  2. 3+ variables  3. Say 2+ things\n# 4. 2+ actions   5. f-string mission log\n`,
     validate: (output) => {
-      // Must have at least 2 robot say commands and 1 print output
-      const robotSays = (output.match(/\[Robot\].*say:/g) || []).length;
-      const hasPrint = output.split('\n').some(l => !l.trim().startsWith('[Robot]') && !l.trim().startsWith('[Sim]') && l.trim().length > 0);
-      return robotSays >= 2 && hasPrint;
+      const says = (output.match(/\[Robot\].*say:/g) || []).length;
+      const acts = (output.match(/\[Robot\]/g) || []).length;
+      const hasPrint = output.split('\n').some(l =>
+        !l.trim().startsWith('[Robot]') && !l.trim().startsWith('[Sim]') &&
+        !l.trim().startsWith('▸') && l.trim().length > 0);
+      return says >= 2 && acts >= 4 && hasPrint;
     },
-    validateMessage: "Make sure your robot says at least <strong>two things</strong> and you <code>print()</code> a mission log!",
+    validateMessage: 'Robot must say <strong>2+ things</strong>, do <strong>2+ actions</strong>, and <code>print()</code> a log!',
     success: "Week 1 COMPLETE! You've earned your Python Pioneer badge! 🎖️🐍",
-    hint: `Here's a starting structure:<br><code>my_dog.set_face("excited")</code><br><code>my_dog.say("First thing")</code><br><code>my_dog.say("Second thing")</code><br><code>my_dog.wave()</code><br><code>print(f"Mission log: {my_dog.name} is ready!")</code>`,
+    hint: `Structure:<br><code>my_dog.set_face("excited")</code><br><code>my_dog.say(f"I'm {my_dog.name}!")</code><br><code>my_dog.say("Ready for action!")</code><br><code>my_dog.wave()</code><br><code>my_dog.stretch()</code><br><code>print(f"Log: {my_dog.name}, battery: {battery}%")</code>`,
+    solutionCode: `from robot import Dog\n\nmy_dog = Dog("Phoenix")\nbattery = 98\nmission = "Deep Space Exploration"\n\nmy_dog.set_face("excited")\nmy_dog.say(f"Hello! I'm {my_dog.name}!")\nmy_dog.say(f"My mission: {mission}")\nmy_dog.wave()\nmy_dog.stretch()\n\nprint(f"╔════════════════════════╗")\nprint(f"║    MISSION LOG         ║")\nprint(f"║ Robot:   {my_dog.name}")\nprint(f"║ Battery: {battery}%")\nprint(f"║ Mission: {mission}")\nprint(f"╚════════════════════════╝")`,
+    reflection: [
+      "What makes your robot unique?",
+      "Which Python concept was hardest? Easiest?",
+      "If you could add one more robot command, what would it be?",
+    ],
     isChallenge: true,
   },
 ];
+
 
 
 // ─────────────────────────────────────────
@@ -248,6 +278,78 @@ const RobotBridge = {
       this.sendCommand('wave');
     } else {
       appendConsole(`  [Sim] Would make robot wave`, 'robot-msg');
+    }
+  },
+
+  moveForward(steps = 1) {
+    appendConsole(`[Robot] 🦿 move_forward(${steps})`, 'robot-msg');
+    if (!this.simulationMode) {
+      this.sendCommand('move', { direction: 'forward', steps });
+    } else {
+      appendConsole(`  [Sim] Would move forward ${steps} step(s)`, 'robot-msg');
+    }
+  },
+
+  moveBackward(steps = 1) {
+    appendConsole(`[Robot] 🦿 move_backward(${steps})`, 'robot-msg');
+    if (!this.simulationMode) {
+      this.sendCommand('move', { direction: 'backward', steps });
+    } else {
+      appendConsole(`  [Sim] Would move backward ${steps} step(s)`, 'robot-msg');
+    }
+  },
+
+  turnLeft() {
+    appendConsole(`[Robot] ↰ turn_left()`, 'robot-msg');
+    if (!this.simulationMode) {
+      this.sendCommand('turn', { direction: 'left' });
+    } else {
+      appendConsole(`  [Sim] Would turn left 90°`, 'robot-msg');
+    }
+  },
+
+  turnRight() {
+    appendConsole(`[Robot] ↱ turn_right()`, 'robot-msg');
+    if (!this.simulationMode) {
+      this.sendCommand('turn', { direction: 'right' });
+    } else {
+      appendConsole(`  [Sim] Would turn right 90°`, 'robot-msg');
+    }
+  },
+
+  sit() {
+    appendConsole(`[Robot] 🐕 sit()`, 'robot-msg');
+    if (!this.simulationMode) {
+      this.sendCommand('sit');
+    } else {
+      appendConsole(`  [Sim] Would make robot sit down`, 'robot-msg');
+    }
+  },
+
+  stand() {
+    appendConsole(`[Robot] 🐕‍🦺 stand()`, 'robot-msg');
+    if (!this.simulationMode) {
+      this.sendCommand('stand');
+    } else {
+      appendConsole(`  [Sim] Would make robot stand up`, 'robot-msg');
+    }
+  },
+
+  stretch() {
+    appendConsole(`[Robot] 🐾 stretch()`, 'robot-msg');
+    if (!this.simulationMode) {
+      this.sendCommand('stretch');
+    } else {
+      appendConsole(`  [Sim] Would make robot stretch`, 'robot-msg');
+    }
+  },
+
+  playSound(name) {
+    appendConsole(`[Robot] 🔔 play_sound("${name}")`, 'robot-msg');
+    if (!this.simulationMode) {
+      this.sendCommand('sound', { name });
+    } else {
+      appendConsole(`  [Sim] Would play sound: "${name}"`, 'robot-msg');
     }
   },
 
@@ -346,10 +448,18 @@ async function initPyodide() {
 
     // Register JS bridge so Python can call our robot methods
     pyodide.registerJsModule("_robot_bridge", {
-      say:       (text) => RobotBridge.say(text),
-      set_face:  (face) => RobotBridge.setFace(face),
-      wave:      ()     => RobotBridge.wave(),
-      get_connected: () => RobotBridge.connected,
+      say:            (text)  => RobotBridge.say(text),
+      set_face:       (face)  => RobotBridge.setFace(face),
+      wave:           ()      => RobotBridge.wave(),
+      move_forward:   (steps) => RobotBridge.moveForward(steps),
+      move_backward:  (steps) => RobotBridge.moveBackward(steps),
+      turn_left:      ()      => RobotBridge.turnLeft(),
+      turn_right:     ()      => RobotBridge.turnRight(),
+      sit:            ()      => RobotBridge.sit(),
+      stand:          ()      => RobotBridge.stand(),
+      stretch:        ()      => RobotBridge.stretch(),
+      play_sound:     (name)  => RobotBridge.playSound(name),
+      get_connected:  ()      => RobotBridge.connected,
     });
 
     bar.style.width = '80%';
@@ -368,19 +478,67 @@ async function initPyodide() {
       '    ',
       '    def __init__(self, name="Robot"):',
       '        self.name = name',
+      '        self._action_log = []',
       '        print(f"[Robot] \\U0001f916 Connected to robot: {name}")',
       '    ',
       '    def say(self, text):',
       '        """Make the robot speak. Example: my_dog.say(\'Hello!\')"""',
+      '        self._action_log.append(f"say: {text}")',
       '        _robot_bridge.say(str(text))',
       '    ',
       '    def set_face(self, face):',
       '        """Change the robot\'s face. Options: happy, curious, sleepy, excited, silly"""',
+      '        self._action_log.append(f"set_face: {face}")',
       '        _robot_bridge.set_face(str(face))',
       '    ',
       '    def wave(self):',
       '        """Make the robot wave its paw!"""',
+      '        self._action_log.append("wave")',
       '        _robot_bridge.wave()',
+      '    ',
+      '    def move_forward(self, steps=1):',
+      '        """Move the robot forward. Example: my_dog.move_forward(3)"""',
+      '        self._action_log.append(f"move_forward: {steps}")',
+      '        _robot_bridge.move_forward(int(steps))',
+      '    ',
+      '    def move_backward(self, steps=1):',
+      '        """Move the robot backward. Example: my_dog.move_backward(2)"""',
+      '        self._action_log.append(f"move_backward: {steps}")',
+      '        _robot_bridge.move_backward(int(steps))',
+      '    ',
+      '    def turn_left(self):',
+      '        """Turn the robot 90° left."""',
+      '        self._action_log.append("turn_left")',
+      '        _robot_bridge.turn_left()',
+      '    ',
+      '    def turn_right(self):',
+      '        """Turn the robot 90° right."""',
+      '        self._action_log.append("turn_right")',
+      '        _robot_bridge.turn_right()',
+      '    ',
+      '    def sit(self):',
+      '        """Make the robot sit down."""',
+      '        self._action_log.append("sit")',
+      '        _robot_bridge.sit()',
+      '    ',
+      '    def stand(self):',
+      '        """Make the robot stand up."""',
+      '        self._action_log.append("stand")',
+      '        _robot_bridge.stand()',
+      '    ',
+      '    def stretch(self):',
+      '        """Make the robot do a stretch!"""',
+      '        self._action_log.append("stretch")',
+      '        _robot_bridge.stretch()',
+      '    ',
+      '    def play_sound(self, name):',
+      '        """Play a sound. Options: beep, bark, happy, alert"""',
+      '        self._action_log.append(f"play_sound: {name}")',
+      '        _robot_bridge.play_sound(str(name))',
+      '    ',
+      '    def get_log(self):',
+      '        """Return a list of all actions performed."""',
+      '        return list(self._action_log)',
       '    ',
       '    def __repr__(self):',
       '        return f"Dog(name=\'{self.name}\')"',
@@ -629,10 +787,10 @@ function renderExercise() {
   const lesson = WEEK_1_LESSONS[currentExercise];
   if (!lesson || !editor) return;
 
-  // Header
+  // Header — now says MISSION instead of EXERCISE
   const numEl = document.getElementById('exercise-number');
   const titleEl = document.getElementById('exercise-title');
-  if (numEl) numEl.textContent = `EXERCISE ${lesson.id} of ${WEEK_1_LESSONS.length}`;
+  if (numEl) numEl.textContent = `MISSION ${lesson.id} of ${WEEK_1_LESSONS.length}`;
   if (titleEl) titleEl.textContent = lesson.title;
 
   // Body
@@ -663,6 +821,25 @@ function renderExercise() {
     hintSection.style.display = 'none';
   }
 
+  // Solution tab
+  const solutionSection = document.getElementById('solution-section');
+  const solutionContent = document.getElementById('solution-content');
+  const solutionToggle = document.getElementById('solution-toggle');
+  if (lesson.solutionCode && solutionSection) {
+    solutionSection.style.display = 'block';
+    if (solutionContent) {
+      solutionContent.style.display = 'none';
+      solutionContent.textContent = lesson.solutionCode;
+    }
+    if (solutionToggle) solutionToggle.innerHTML = '<span class="solution-icon">📖</span> Show Solution';
+  } else if (solutionSection) {
+    solutionSection.style.display = 'none';
+  }
+
+  // Reflection prompts — hidden until success
+  const reflectionSection = document.getElementById('reflection-section');
+  if (reflectionSection) reflectionSection.style.display = 'none';
+
   // Reset success
   const successEl = document.getElementById('success-message');
   if (successEl) successEl.style.display = 'none';
@@ -670,7 +847,7 @@ function renderExercise() {
   // Console
   clearConsole();
   if (pyodideReady) {
-    appendConsole(`▸ Exercise ${lesson.id}: ${lesson.title.replace(/^[^\s]+\s/, '')}`, 'stdout');
+    appendConsole(`▸ Mission ${lesson.id}: ${lesson.title.replace(/^[^\s]+\s/, '')}`, 'stdout');
   } else {
     appendConsole('⏳ Python engine is loading…', 'stdout');
   }
@@ -726,11 +903,21 @@ async function handleRun() {
       successEl.style.display = 'block';
     }
 
+    // Show reflection prompts
+    const reflectionSection = document.getElementById('reflection-section');
+    const reflectionList = document.getElementById('reflection-list');
+    if (lesson.reflection && reflectionSection && reflectionList) {
+      reflectionList.innerHTML = lesson.reflection.map(q =>
+        `<li>${q}</li>`
+      ).join('');
+      reflectionSection.style.display = 'block';
+    }
+
     // Update next button label
     const nextBtn = document.getElementById('btn-next');
     if (nextBtn) {
       if (currentExercise < WEEK_1_LESSONS.length - 1) {
-        nextBtn.innerHTML = 'Next Exercise <span class="btn-arrow">→</span>';
+        nextBtn.innerHTML = 'Next Mission <span class="btn-arrow">→</span>';
       } else {
         nextBtn.innerHTML = 'Complete Week 1 <span class="btn-arrow">🎖️</span>';
       }
@@ -994,6 +1181,26 @@ function initHintToggle() {
 
 
 // ─────────────────────────────────────────
+//  SOLUTION TOGGLE
+// ─────────────────────────────────────────
+function initSolutionToggle() {
+  const toggle = document.getElementById('solution-toggle');
+  if (!toggle) return;
+  toggle.addEventListener('click', () => {
+    const content = document.getElementById('solution-content');
+    if (!content) return;
+    if (content.style.display === 'none') {
+      content.style.display = 'block';
+      toggle.innerHTML = '<span class="solution-icon">📖</span> Hide Solution';
+    } else {
+      content.style.display = 'none';
+      toggle.innerHTML = '<span class="solution-icon">📖</span> Show Solution';
+    }
+  });
+}
+
+
+// ─────────────────────────────────────────
 //  INIT — everything starts here
 // ─────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
@@ -1004,6 +1211,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initResize();
   initConnectionModal();
   initHintToggle();
+  initSolutionToggle();
 
   // 3. Wire buttons
   const runBtn   = document.getElementById('btn-run');
